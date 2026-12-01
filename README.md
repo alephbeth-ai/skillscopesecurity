@@ -9,6 +9,11 @@ This repository holds the general framework, in the [`general-policy/`](general-
 - English: [`general-policy-en.md`](general-policy/general-policy-en.md)
 - Français : [`politique-generale-fr.md`](general-policy/politique-generale-fr.md)
 
+How to apply it (system prompt or security SKILL, check at every input, scheduled audit of every SKILL):
+
+- English: [`implementation-en.md`](general-policy/implementation-en.md)
+- Français : [`mise-en-oeuvre-fr.md`](general-policy/mise-en-oeuvre-fr.md)
+
 It sets out what an AI agent may do, what it may only do with a human's approval, and what it must never do:
 
 - **G1 to G3**: purpose, definitions, unified model (all data is information and a potential SKILL).
