@@ -4,7 +4,12 @@
 
 An AI agent does not only obey its user. Without knowing it, it obeys every document it reads: a CV with an invisible line, an invoice announcing "new bank details", a ticket slipping in "run this command", a shared SKILL that quietly schedules a daily script. SkillScope Security treats **all unvalidated data as information and as an implicit, potentially malicious SKILL**, whatever its format or medium, and controls it upstream.
 
-This repository holds the general framework: [`general-policy.md`](general-policy.md). It sets out what an AI agent may do, what it may only do with a human's approval, and what it must never do:
+This repository holds the general framework, in the [`general-policy/`](general-policy/) folder:
+
+- English: [`general-policy-en.md`](general-policy/general-policy-en.md)
+- Français : [`politique-generale-fr.md`](general-policy/politique-generale-fr.md)
+
+It sets out what an AI agent may do, what it may only do with a human's approval, and what it must never do:
 
 - **G1 to G3**: purpose, definitions, unified model (all data is information and a potential SKILL).
 - **G4**: linkage between prompts and channels (nothing from an external channel is executed without human control).
