@@ -17,7 +17,8 @@ It sets out what an AI agent may do, what it may only do with a human's approval
 - **G7**: transparency and the exhaustive state of actions (no phantom action).
 - **G8 and G9**: mandatory SKILL inventory and monitoring thresholds.
 - **G10 to G13**: inheritance, deviation from the policy, governance, national secrets.
+- **G14 to G16**: fail closed, reinforced human validation (four eyes, second channel, anti-fatigue), integrity of SKILLs and tools (signed, pinned, revalidated on any change).
 
-Status: draft, version 0.2 of 1 December 2026.
+Status: draft, version 0.3 of 1 December 2026.
 
 License: Apache License 2.0. Copyright 2026 Aleph Beth AI.

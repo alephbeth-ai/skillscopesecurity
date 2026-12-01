@@ -1,6 +1,6 @@
 # General part — Policy for the use of AI agents and the control of data poisoning
 
-> Version 0.2 of 1 December 2026, draft pending validation. New in 0.2: traceability of the chaining between prompts and channels (G4), an exhaustive state of actions rated by risk level (G7.1), and a reference to national secrets by country (G13). This part is common to every sector and every department. Each variant includes it unchanged, then adds its specific part, which can only make it **stricter**, never looser.
+> Version 0.3 of 1 December 2026, draft pending validation. New in 0.3: fail closed (G14), reinforced human validation (G15), integrity of SKILLs and tools (G16). Version 0.2 had added the traceability of the chaining between prompts and channels (G4), an exhaustive state of actions rated by risk level (G7.1) and a reference to national secrets by country (G13). This part is common to every sector and every department. Each variant includes it unchanged, then adds its specific part, which can only make it **stricter**, never looser.
 
 ## G1. Purpose and scope
 
@@ -176,8 +176,41 @@ These measures feed the graphical representation of risks (linkage graph) and th
 
 - Each policy has an owner (sector or department) and a security reviewer.
 - Review at least once a year, and at every regulatory change or incident.
-- Exceptions are nominative, time-limited and logged. They can never concern sections G4, G6 and G7.
+- Exceptions are nominative, time-limited and logged. They can never concern sections G4, G6, G7, G14 and G16.
 
 ## G13. National secrets
 
 Any action that touches a national secret (identifier, secret protected by law, classified information) takes at least the level set by the analysis of secrets by country, whatever the use case. In short: a secret is never written to memory (except S1), an S3 secret does not leave without an authorised recipient and human validation, an S4 secret never leaves, and any secret present in an action triggered by an external channel is blocked. When several countries are involved, the rules of all of them apply and the most restrictive wins.
+
+## G14. Fail closed
+
+1. If the upstream control (G3), the linkage check (G4) or the state of actions (G7.1) is unavailable, fails, is incomplete or times out, the action is **blocked**, never let through.
+2. Data that could not be analysed (unreadable format, encrypted file, truncated content, excessive size) is treated as data to neutralise: at best it goes through as quoted information, and any instruction it contains is not executed.
+3. A policy that cannot be found, is invalid, or whose version cannot be verified leads to applying the general part only, without any exception.
+4. Every control failure is logged and reported to the user, with the reason. An abnormal failure rate triggers a security alert.
+
+## G15. Reinforced human validation
+
+Human control (G2, G5) only protects if it is real. For the most serious actions, a simple validation is not enough.
+
+| Case | Requirement |
+|---|---|
+| Irreversible action | Validation after a complete display of the action, its target, its data and its channel (G7.1), explicitly marked "irreversible". |
+| Payment, change of bank details, data deletion, granting of rights, above the threshold set by the variant | **Four eyes**: two distinct authorised people, neither of whom prepared the action. |
+| Action with a sensitive parameter coming from an external channel (G4) | **Confirmation through a second channel**, independent of the one the request came through (call-back to a known number, internal reference data). |
+| Creating or modifying a SKILL, a cron job or a recurring task | A minimum delay between presentation and validation, set by the variant, and a review of the full text of the SKILL or task. |
+
+Additional rules:
+
+- **Anti-fatigue**: the number of validations requested from the same person is capped per hour. Beyond it, further requests are put on hold and an alert is raised, since a burst of requests is in itself an attack signal.
+- **No grouped validation** for human-control actions: each action is validated individually.
+- **No validation by the agent**: an agent can neither validate, pre-fill nor rephrase a validation on behalf of a human (I10).
+- Every validation is logged: who, when, on which exact display, through which channel.
+
+## G16. Integrity of SKILLs and tools
+
+1. **Signed and pinned SKILLs.** Each inventoried SKILL (G8) has a cryptographic fingerprint and, where possible, a signature from its author or validator. The fingerprint is checked at every load. A SKILL whose fingerprint does not match is not loaded.
+2. **Any change requires a new validation.** The slightest change to a SKILL, a system prompt, a tool description or the parameter schema of an MCP server puts the element back under human control, like a creation. An MCP tool description that changes after its validation ("rug pull") is a security alert.
+3. **Pinned versions.** SKILLs, MCP servers, extensions and dependencies are used in a specific, validated version. Automatic updates are forbidden.
+4. **Provenance.** A SKILL or an MCP server of unknown or unverifiable provenance is not loaded. The source registry, the author and the validation date are recorded in the inventory (G8).
+5. **Change of behaviour.** A SKILL whose observed behaviour changes without a version change (new APIs, new domains, new persistence) is suspended and revalidated.

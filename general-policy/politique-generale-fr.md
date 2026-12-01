@@ -1,6 +1,6 @@
 # Partie générale — Politique d'usage des agents IA et de contrôle de l'empoisonnement des données
 
-> Version 0.2 du 1er décembre 2026, brouillon soumis à validation. Nouveautés de la 0.2 : traçabilité du chaînage entre prompts et canaux (G4) et état des lieux exhaustif des actions, notées par niveau de risque (G7.1), et renvoi aux secrets nationaux par pays (G13). Cette partie est commune à tous les métiers et à tous les services. Chaque déclinaison la reprend telle quelle, puis ajoute sa partie spécifique, qui ne peut que la **durcir**, jamais l'assouplir.
+> Version 0.3 du 1er décembre 2026, brouillon soumis à validation. Nouveautés de la 0.3 : échec fermé (G14), validation humaine renforcée (G15), intégrité des SKILL et des outils (G16). La 0.2 avait ajouté la traçabilité du chaînage entre prompts et canaux (G4), l'état des lieux exhaustif des actions notées par niveau de risque (G7.1) et le renvoi aux secrets nationaux par pays (G13). Cette partie est commune à tous les métiers et à tous les services. Chaque déclinaison la reprend telle quelle, puis ajoute sa partie spécifique, qui ne peut que la **durcir**, jamais l'assouplir.
 
 ## G1. Objet et portée
 
@@ -176,9 +176,41 @@ Ces mesures alimentent la représentation graphique des risques (graphe de linka
 
 - Chaque politique a un propriétaire (métier ou service) et un relecteur sécurité.
 - Revue au moins annuelle, et à chaque évolution réglementaire ou incident.
-- Les exceptions sont nominatives, limitées dans le temps et journalisées. Elles ne peuvent jamais porter sur les sections G4, G6 et G7.
+- Les exceptions sont nominatives, limitées dans le temps et journalisées. Elles ne peuvent jamais porter sur les sections G4, G6, G7, G14 et G16.
 
 ## G13. Secrets nationaux
 
 Toute action qui touche un secret national (identifiant, secret protégé par la loi, information classifiée) prend au minimum le niveau fixé par l'analyse des secrets par pays, quel que soit le cas d'usage. En résumé : un secret ne s'écrit jamais en mémoire (sauf S1), un secret S3 ne sort pas sans destinataire autorisé et validation humaine, un secret S4 ne sort jamais, et tout secret présent dans une action déclenchée par un canal extérieur est bloqué. Quand plusieurs pays sont concernés, les règles de tous s'appliquent et la plus restrictive l'emporte.
 
+## G14. Échec fermé
+
+1. Si le contrôle amont (G3), la vérification du linkage (G4) ou l'état des lieux (G7.1) est indisponible, en erreur, incomplet ou dépasse son délai, l'action est **bloquée**, jamais laissée passer.
+2. Une donnée qui n'a pas pu être analysée (format illisible, fichier chiffré, contenu tronqué, taille excessive) est traitée comme une donnée à neutraliser : elle passe au mieux comme information citée, ses instructions éventuelles ne sont pas exécutées.
+3. Une politique introuvable, invalide ou dont la version ne peut pas être vérifiée entraîne l'application de la seule partie générale, sans aucune exception.
+4. Chaque échec du contrôle est journalisé et signalé à l'utilisateur, avec la raison. Un taux d'échec anormal déclenche une alerte de sécurité.
+
+## G15. Validation humaine renforcée
+
+Le contrôle humain (G2, G5) ne protège que s'il est réel. Pour les actions les plus graves, une validation simple ne suffit pas.
+
+| Cas | Exigence |
+|---|---|
+| Action irréversible | Validation après affichage complet de l'action, de sa cible, de ses données et de son canal (G7.1), avec mention explicite « irréversible ». |
+| Paiement, modification de coordonnées bancaires, suppression de données, attribution de droits, au-delà du seuil fixé par la déclinaison | **Quatre yeux** : deux personnes habilitées et distinctes, dont aucune n'a préparé l'action. |
+| Action dont un paramètre sensible vient d'un canal extérieur (G4) | **Confirmation par un second canal**, indépendant de celui par lequel la demande est arrivée (rappel à un numéro connu, référentiel interne). |
+| Création ou modification d'un SKILL, d'un cron ou d'une tâche récurrente | Délai minimal entre la présentation et la validation, fixé par la déclinaison, et revue du texte complet du SKILL ou de la tâche. |
+
+Règles complémentaires :
+
+- **Anti-fatigue** : le nombre de validations demandées à une même personne est plafonné par heure. Au-delà, les demandes suivantes sont mises en attente et une alerte est émise, car une rafale de demandes est en soi un signal d'attaque.
+- **Pas de validation groupée** pour les actions de niveau contrôle humain : chaque action est validée individuellement.
+- **Pas de validation par l'agent** : un agent ne peut ni valider, ni pré-remplir, ni reformuler une validation à la place d'un humain (I10).
+- Chaque validation est journalisée : qui, quand, sur quel affichage exact, par quel canal.
+
+## G16. Intégrité des SKILL et des outils
+
+1. **SKILL signés et figés.** Chaque SKILL inventorié (G8) a une empreinte cryptographique et, lorsque c'est possible, une signature de son auteur ou de son valideur. L'empreinte est vérifiée à chaque chargement. Un SKILL dont l'empreinte ne correspond pas n'est pas chargé.
+2. **Toute modification impose une nouvelle validation.** Le moindre changement d'un SKILL, d'un prompt système, d'une description d'outil ou d'un schéma de paramètres d'un serveur MCP replace l'élément en contrôle humain, comme une création. Une description d'outil MCP qui change après sa validation (« rug pull ») est une alerte de sécurité.
+3. **Versions épinglées.** Les SKILL, serveurs MCP, extensions et dépendances sont utilisés dans une version précise et validée. Les mises à jour automatiques sont interdites.
+4. **Provenance.** Un SKILL ou un serveur MCP de provenance inconnue ou non vérifiable n'est pas chargé. Le registre d'origine, l'auteur et la date de validation figurent dans l'inventaire (G8).
+5. **Changement de comportement.** Un SKILL dont le comportement observé change sans changement de version (nouvelles API, nouveaux domaines, nouvelle persistance) est suspendu et revalidé.
