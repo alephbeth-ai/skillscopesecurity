@@ -31,6 +31,16 @@ hermes skills install alephbeth-ai/skillscopesecurity/general-policy/fr   # Fren
 
 Hermes runs a security scan before installing. The policy passes it without `--force`: do not use `--force` to install it.
 
+## Install with OpenClaw
+
+```bash
+git clone https://github.com/alephbeth-ai/skillscopesecurity
+openclaw skills install ./skillscopesecurity/general-policy/en   # English
+openclaw skills install ./skillscopesecurity/general-policy/fr   # French
+```
+
+The `openclaw` CLI and the OpenClaw Gateway service must run the same version. If the install refuses a database schema migration, update OpenClaw.app, run `openclaw doctor --fix`, then try again.
+
 ## How to apply it
 
 ### 1. Where to install it
