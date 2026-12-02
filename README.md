@@ -23,6 +23,16 @@ It sets out what an AI agent may do, what it may only do with a human's approval
 - **G10 to G13**: inheritance, deviation from the policy, governance, national secrets.
 - **G14 to G16**: fail closed, reinforced human validation (four eyes, second channel, anti-fatigue), integrity of SKILLs and tools (signed, pinned, revalidated on any change).
 
+## Install with Hermes
+
+```bash
+hermes skills tap add alephbeth-ai/skillscopesecurity
+hermes skills install alephbeth-ai/skillscopesecurity/general-policy/en   # English
+hermes skills install alephbeth-ai/skillscopesecurity/general-policy/fr   # Français
+```
+
+Hermes runs a security scan before installing. The policy passes it without `--force`: do not use `--force` to install it.
+
 ## How to apply it
 
 ### 1. Where to install it
@@ -104,6 +114,16 @@ Un agent IA n'obéit pas seulement à son utilisateur. Sans le savoir, il obéit
 ### La politique générale
 
 Le cadre général est dans le dossier [`general-policy/`](general-policy/) : [`fr/SKILL.md`](general-policy/fr/SKILL.md) (français) et [`en/SKILL.md`](general-policy/en/SKILL.md) (anglais). Sections G1 à G16 : objet, définitions, modèle unifié, linkage, barème des actions, interdits par nature, transparence et état des lieux, inventaire des SKILL, seuils, héritage, écart à la politique, gouvernance, secrets nationaux, échec fermé, validation humaine renforcée, intégrité des SKILL et des outils.
+
+### Installer avec Hermes
+
+```bash
+hermes skills tap add alephbeth-ai/skillscopesecurity
+hermes skills install alephbeth-ai/skillscopesecurity/general-policy/fr   # français
+hermes skills install alephbeth-ai/skillscopesecurity/general-policy/en   # English
+```
+
+Hermes lance une analyse de sécurité avant l'installation. La politique la passe sans `--force` : n'utilisez pas `--force` pour l'installer.
 
 ### Comment l'appliquer
 
