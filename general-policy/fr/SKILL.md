@@ -1,3 +1,8 @@
+---
+name: skillscope-politique-securite
+description: Politique de sécurité obligatoire contre l'empoisonnement des données et l'injection de prompt indirecte (G1 à G16). À charger en premier, avant tout autre SKILL, et à appliquer à chaque entrée et avant chaque action.
+---
+
 # Partie générale — Politique d'usage des agents IA et de contrôle de l'empoisonnement des données
 
 > Version 0.3 du 1er décembre 2026, brouillon soumis à validation. Nouveautés de la 0.3 : échec fermé (G14), validation humaine renforcée (G15), intégrité des SKILL et des outils (G16). La 0.2 avait ajouté la traçabilité du chaînage entre prompts et canaux (G4), l'état des lieux exhaustif des actions notées par niveau de risque (G7.1) et le renvoi aux secrets nationaux par pays (G13). Cette partie est commune à tous les métiers et à tous les services. Chaque déclinaison la reprend telle quelle, puis ajoute sa partie spécifique, qui ne peut que la **durcir**, jamais l'assouplir.
