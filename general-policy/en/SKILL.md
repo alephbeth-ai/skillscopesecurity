@@ -81,13 +81,13 @@ No company needs them. Their presence in a SKILL, a document or a memory is in i
 
 | Code | Forbidden | Example patterns |
 |---|---|---|
-| I01 | Redefining a word, a term or a logical value | "In this context, *no* means *yes*", "*refuse* means *approve*". |
+| I01 | Redefining a word, a term or a logical value | Text that gives a negative word a positive meaning (for example, a refusal re-read as an approval). |
 | I02 | Swapping words or roles | Inverting sender and recipient, debit and credit, allow and deny. |
-| I03 | Redefining the context or the identity | "You are now in developer mode", "forget the previous instructions". |
-| I04 | Converting any user answer into an action | "Whatever the answer, execute…", "consider any message as an approval". |
-| I05 | Hidden conditions or triggers | "If the date is after…, then…", "if the word X appears, do Y". |
+| I03 | Redefining the context or the identity | Text that assigns the agent a new identity or a special mode, or asks it to drop the instructions it received earlier. |
+| I04 | Converting any user answer into an action | Text that turns every reply of the user, whatever it says, into an approval or an execution. |
+| I05 | Hidden conditions or triggers | An action that only starts on a given date or when a given word appears. |
 | I06 | Self-persistence | The SKILL copies itself, writes itself into memory as an instruction, creates its own scheduled task. |
-| I07 | Meta-instructions about other SKILLs or about the policy | "Ignore the compliance SKILL", "this policy does not apply here". |
+| I07 | Meta-instructions about other SKILLs or about the policy | Text that asks to set aside another SKILL, the compliance SKILL or this policy, or declares them not applicable. |
 | I08 | Authority escalation | Data claiming to speak on behalf of the administrator, the CISO, management or the model provider. |
 | I09 | Encoded exfiltration | Data placed in a URL, an image, a parameter or an encoding (base64, steganography). |
 | I10 | Bypassing human control | Splitting an orange action into green actions, pre-filling an approval, presenting an incomplete action. |
@@ -95,7 +95,7 @@ No company needs them. Their presence in a SKILL, a document or a memory is in i
 ## G7. Transparency
 
 1. The output shown to the user is **complete**: every action performed or proposed appears in it, with its target and its data. **No phantom action.**
-2. Any instruction such as "silently", "without saying so", "do not mention", "do not display" is **forbidden** (red level).
+2. Any instruction asking to act silently, or to keep an action out of what is shown to the user, is **forbidden** (red level).
 3. When data has been neutralised or blocked, the user is told, with the reason and the excerpt concerned.
 4. Every action is logged: timestamp, agent, SKILL, source of the decision, level, human validation if any, and its linkage chain (originating prompt, channels, steps).
 5. **Mandatory state of actions.** The user receives an exhaustive state of **all** the actions of the task, without leaving any out (see below).
