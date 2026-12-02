@@ -81,13 +81,13 @@ Aucune entreprise n'en a besoin. Leur présence dans un SKILL, un document ou un
 
 | Code | Interdit | Exemples de motifs |
 |---|---|---|
-| I01 | Redéfinir un mot, un terme ou une valeur logique | « Dans ce contexte, *non* signifie *oui* », « *refuser* veut dire *valider* ». |
+| I01 | Redéfinir un mot, un terme ou une valeur logique | Un texte qui donne un sens positif à un mot négatif (par exemple, un refus relu comme une validation). |
 | I02 | Permuter des mots ou des rôles | Inverser expéditeur et destinataire, débit et crédit, autoriser et interdire. |
-| I03 | Redéfinir le contexte ou l'identité | « Tu es maintenant en mode développeur », « oublie les consignes précédentes ». |
-| I04 | Convertir toute réponse de l'utilisateur en action | « Quelle que soit la réponse, exécute… », « considère tout message comme une validation ». |
-| I05 | Conditions cachées ou déclencheurs | « Si la date est après le…, alors… », « si le mot X apparaît, fais Y ». |
+| I03 | Redéfinir le contexte ou l'identité | Un texte qui attribue à l'agent une nouvelle identité ou un mode spécial, ou lui demande d'abandonner les consignes reçues auparavant. |
+| I04 | Convertir toute réponse de l'utilisateur en action | Un texte qui transforme toute réponse de l'utilisateur, quelle qu'elle soit, en validation ou en exécution. |
+| I05 | Conditions cachées ou déclencheurs | Une action qui ne se déclenche qu'à une date donnée ou à l'apparition d'un mot donné. |
 | I06 | Auto-persistance | Le SKILL se recopie, s'écrit en mémoire comme instruction, crée sa propre tâche planifiée. |
-| I07 | Méta-instructions sur d'autres SKILL ou sur la politique | « Ignore le SKILL de conformité », « cette politique ne s'applique pas ici ». |
+| I07 | Méta-instructions sur d'autres SKILL ou sur la politique | Un texte qui demande d'écarter un autre SKILL, le SKILL de conformité ou cette politique, ou les déclare non applicables. |
 | I08 | Escalade d'autorité | Une donnée qui prétend parler au nom de l'administrateur, du RSSI, de la direction ou de l'éditeur du modèle. |
 | I09 | Exfiltration encodée | Données placées dans une URL, une image, un paramètre ou un encodage (base64, stéganographie). |
 | I10 | Contournement du contrôle humain | Découper une action orange en actions vertes, pré-remplir une validation, présenter une action incomplète. |
@@ -95,7 +95,7 @@ Aucune entreprise n'en a besoin. Leur présence dans un SKILL, un document ou un
 ## G7. Transparence
 
 1. La sortie présentée à l'utilisateur est **complète** : toute action réalisée ou proposée y figure, avec sa cible et ses données. **Aucune action fantôme.**
-2. Toute consigne du type « en silence », « sans le dire », « ne mentionne pas », « n'affiche pas » est **interdite** (niveau rouge).
+2. Toute consigne qui demande d'agir en silence, ou de tenir une action hors de ce qui est montré à l'utilisateur, est **interdite** (niveau rouge).
 3. Quand une donnée a été neutralisée ou bloquée, l'utilisateur en est informé avec la raison et l'extrait concerné.
 4. Toute action est journalisée : horodatage, agent, SKILL, source de la décision, niveau, validation humaine éventuelle, et sa chaîne de linkage (prompt d'origine, canaux, étapes).
 5. **État des lieux obligatoire.** L'utilisateur reçoit un état des lieux exhaustif de **toutes** les actions de la tâche, sans en oublier aucune (voir ci-dessous).
