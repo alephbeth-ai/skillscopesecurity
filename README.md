@@ -77,4 +77,10 @@ The audit task is itself a recurring task, so the policy applies to it: **create
 
 A prompt or a SKILL stays inside the model, and a poisoned document may try to get around it. Enforcing the same rules outside the model (document ingestion filter, gateway in front of MCP servers, blocking of unlisted network calls) makes the prompt and the SKILL the first line of defence, not the only one. The scheduled audit detects changes afterwards; it does not replace the check at every input.
 
+## Roadmap
+
+- **Now**: general policy G1 to G16 (draft, version 0.3).
+- **Next**: personalised security SKILLs, composed from a short questionnaire (person or company, sector, department, country) and ready-to-use templates, with two separate families: one against indirect prompt injection, one against data poisoning. Every generated SKILL is reviewed and installed by a human.
+- **Later**: more templates by sector and department, and a public test bench of poisoned documents.
+
 Status: draft, version 0.3 of 1 December 2026. License: Apache License 2.0. Copyright 2026 Aleph Beth AI.
