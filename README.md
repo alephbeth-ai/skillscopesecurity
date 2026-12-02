@@ -26,7 +26,6 @@ It sets out what an AI agent may do, what it may only do with a human's approval
 ```bash
 hermes skills tap add alephbeth-ai/skillscopesecurity
 hermes skills install alephbeth-ai/skillscopesecurity/general-policy/en   # English
-hermes skills install alephbeth-ai/skillscopesecurity/general-policy/fr   # French
 ```
 
 Hermes runs a security scan before installing. The policy passes it without `--force`: do not use `--force` to install it.
@@ -36,7 +35,6 @@ Hermes runs a security scan before installing. The policy passes it without `--f
 ```bash
 git clone https://github.com/alephbeth-ai/skillscopesecurity
 openclaw skills install ./skillscopesecurity/general-policy/en   # English
-openclaw skills install ./skillscopesecurity/general-policy/fr   # French
 ```
 
 The `openclaw` CLI and the OpenClaw Gateway service must run the same version. If the install refuses a database schema migration, update OpenClaw.app, run `openclaw doctor --fix`, then try again.
