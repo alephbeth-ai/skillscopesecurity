@@ -10,8 +10,8 @@ An AI agent does not only obey its user. Without knowing it, it obeys every docu
 
 The general framework is in the [`general-policy/`](general-policy/) folder:
 
-- English: [`general-policy-en.md`](general-policy/general-policy-en.md)
-- Français : [`politique-generale-fr.md`](general-policy/politique-generale-fr.md)
+- English: [`general-policy/en/SKILL.md`](general-policy/en/SKILL.md)
+- Français : [`general-policy/fr/SKILL.md`](general-policy/fr/SKILL.md)
 
 It sets out what an AI agent may do, what it may only do with a human's approval, and what it must never do:
 
@@ -103,7 +103,7 @@ Un agent IA n'obéit pas seulement à son utilisateur. Sans le savoir, il obéit
 
 ### La politique générale
 
-Le cadre général est dans le dossier [`general-policy/`](general-policy/) : [`politique-generale-fr.md`](general-policy/politique-generale-fr.md) (français) et [`general-policy-en.md`](general-policy/general-policy-en.md) (anglais). Sections G1 à G16 : objet, définitions, modèle unifié, linkage, barème des actions, interdits par nature, transparence et état des lieux, inventaire des SKILL, seuils, héritage, écart à la politique, gouvernance, secrets nationaux, échec fermé, validation humaine renforcée, intégrité des SKILL et des outils.
+Le cadre général est dans le dossier [`general-policy/`](general-policy/) : [`fr/SKILL.md`](general-policy/fr/SKILL.md) (français) et [`en/SKILL.md`](general-policy/en/SKILL.md) (anglais). Sections G1 à G16 : objet, définitions, modèle unifié, linkage, barème des actions, interdits par nature, transparence et état des lieux, inventaire des SKILL, seuils, héritage, écart à la politique, gouvernance, secrets nationaux, échec fermé, validation humaine renforcée, intégrité des SKILL et des outils.
 
 ### Comment l'appliquer
 
